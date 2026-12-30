@@ -72,6 +72,16 @@ describe('percySnapshot', () => {
     ]));
   });
 
+  it('posts snapshots when the CLI version is 2.x', async () => {
+    await helpers.test('version', '2.0.0');
+    await percySnapshot(page, 'Snapshot 1');
+
+    expect(utils.percy.version.major).toEqual(2);
+    expect(await helpers.get('logs')).toEqual(jasmine.arrayContaining([
+      'Snapshot found: Snapshot 1'
+    ]));
+  });
+
   it('handles snapshot failures', async () => {
     await helpers.test('error', '/percy/snapshot');
 
